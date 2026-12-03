@@ -13,7 +13,7 @@ import sqlite3
 from google import genai
 from pydantic import BaseModel, ValidationError
 
-MODEL = "gemini-2.5-flash"   # change if this name is not available in your account
+MODEL = "gemini-3.5-flash-lite"   # change if this name is not available in your account
 DB_PATH = "shop.db"
 MAX_RETRIES = 2
 
