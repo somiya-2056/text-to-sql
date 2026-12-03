@@ -1,11 +1,3 @@
-"""Text-to-SQL v1: English question -> SQL -> result.
-
-Setup:
-    pip install -r requirements.txt
-    set GEMINI_API_KEY=your_key      (Windows)  /  export GEMINI_API_KEY=your_key  (Mac/Linux)
-    python setup_db.py
-    python app.py
-"""
 import json
 import os
 import sqlite3
@@ -13,7 +5,7 @@ import sqlite3
 from google import genai
 from pydantic import BaseModel, ValidationError
 
-MODEL = "gemini-3.5-flash-lite"   # change if this name is not available in your account
+MODEL = "gemini-3.5-flash-lite"   
 DB_PATH = "shop.db"
 MAX_RETRIES = 2
 
@@ -78,7 +70,7 @@ def ask(question: str, conn: sqlite3.Connection):
             rows = conn.execute(answer.sql).fetchall()
             return answer, rows
         except sqlite3.Error as e:
-            error = str(e)          # retry with the error message
+            error = str(e)        
     return None, error
 
 
