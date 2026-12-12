@@ -1,3 +1,9 @@
-shop.db
 .env
+student.db
+eval.db
+write_log.txt
+backups/
+results*.csv
 __pycache__/
+*.pyc
+.venv/
